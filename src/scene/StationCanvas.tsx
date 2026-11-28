@@ -33,10 +33,11 @@ interface Props {
   game: FarmGame;
   anchors: SlotAnchors;
   compact: boolean;
+  coach: boolean; // the tutorial's panel is open
   onReady?: () => unknown;
 }
 
-export default function StationCanvas({ game, anchors, compact, onReady }: Props) {
+export default function StationCanvas({ game, anchors, compact, coach, onReady }: Props) {
   return (
     <Canvas
       shadows="percentage"
@@ -50,7 +51,7 @@ export default function StationCanvas({ game, anchors, compact, onReady }: Props
       <color attach="background" args={['#040405']} />
       <SimClock game={game} />
       <StationLights shadowMapSize={compact ? 1024 : 2048} />
-      <CameraRig compact={compact} />
+      <CameraRig compact={compact} coach={coach} />
       <SpaceView />
       <Suspense fallback={null}>
         <HabRoom />
