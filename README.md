@@ -1,0 +1,70 @@
+# Aevoria Space Station Farming Lite (browser edition)
+
+Grow food in a hydroponics bay on a space station, free in the browser. This is the **Lite** edition: one growing bed of eight slots,
+four crops (lettuce, radish, tomato and potato), LED grow lights on the station's clock, and the Earth outside the window. The full
+game for Windows is on itch.io: <https://overby-industries.itch.io/aevoria-space-station-farming>.
+
+**The mission:** grow fresh food for the station's crew. Harvest lettuce, radish and tomato, and 2 kg of food in all; a round takes a
+few minutes at 16x. It earns a star each for finishing, for losing no plants and for finishing by day 120, and the browser remembers
+your best round. After winning you can keep growing in the same bed or start a new one.
+
+Sow a slot with **+**; it plants the crop picked under **+ sows**. When a plant needs something, the button over it says **Water**,
+**Feed**, **Harvest** or **Clear**. There is no sunlight up here: the **LED brightness** slider decides how fast the crops grow. It starts
+at 60%; turned up to about 70% the bed grows faster, and above 75% the station's power budget dims the lamps to fit. Click or tap a
+slot to see how its plant is doing, drag to turn the view, scroll or pinch to zoom.
+
+## How it is built
+
+- **Next.js** (App Router, exported as a static site), **React** and **TypeScript**, styled with **Tailwind CSS**.
+- **Three.js** through react-three-fiber and drei for the 3D scene.
+- The farm rules are the C++ library [farming-shared-rules-library](https://github.com/Overby-Industries/farming-shared-rules-library),
+  compiled to single-threaded **WebAssembly**. They run in the browser and need no special server headers. The built files are in
+  `public/wasm/`, so building the site needs no C++ tools.
+- The plants are drawn by a TypeScript port of the desktop game's C++ plant code (the two farming games share it). A test checks them
+  against meshes the desktop code made (`tests/fixtures/plants-desktop.json`).
+- The planter, grow light, water tank, seed crates and wall panels are the desktop game's Blender models (`public/models/`). The deck
+  plates and brushed metal are drawn from fixed seeds when the page loads, and the graphics chip draws the Earth.
+
+```
+src/app/         the page
+src/components/  the panels and the floating slot buttons (ordinary page elements)
+src/game/        the game around the rules: time, actions, slot buttons, the mission (no three.js or React, so the tests can play it)
+src/rules/       typed access to the WebAssembly rules
+src/scene/       the 3D bay (Three.js)
+tests/           node --test
+```
+
+## Run it
+
+Node.js 24 or newer.
+
+```sh
+npm install
+npm run dev      # http://localhost:3000
+npm test         # the game, the mission, the rules, the plants and the layout
+npm run typecheck
+npm run build    # the static site, in out/
+```
+
+Any static web host can serve `out/`. It must send `.mjs` files as JavaScript (the common hosts do).
+
+## GamePix upload
+
+```sh
+npm run gamepix  # builds dist/aevoria-station-farming-gamepix.zip
+```
+
+The ZIP is the game as [GamePix](https://partners.gamepix.com/guidelines/submission) asks for it: `index.html` at the top, every file
+loaded by a relative path (it runs from any folder), the [GamePix SDK](https://partners.gamepix.com/sdk/doc/javascript) ahead of the
+game (it reports loading, the start of play and a won mission, and pauses when GamePix asks; the game requests no ads itself), the
+title "Aevoria Space Station Farming" with no Lite badge, and no outside links. The command leaves that build in `out/` too;
+`npm run build` puts the ordinary one back.
+
+## Updating the rules
+
+Build them in the shared library (`scripts/build-wasm.sh`), then run `npm run sync-rules`. It expects the library next to this
+repository, or set `FARM_RULES_DIR` to its `dist` folder. `public/wasm/build-info.json` records which library commit they came from.
+
+## Licence
+
+See [LICENSE](LICENSE).
