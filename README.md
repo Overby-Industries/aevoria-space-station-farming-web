@@ -67,6 +67,7 @@ game (it reports loading, the start of play and a won mission, and pauses when G
 title "Aevoria Space Station Farming" without the button back to Overby Industries, and no outside links (GamePix allows none).
 The coach's voice stops when GamePix pauses the game. The command leaves that build in `out/` too; `npm run build` puts the
 ordinary one back.
+How each of GamePix's guidelines is met, what is left to do in its dashboard and text for the listing are in [docs/gamepix.md](docs/gamepix.md).
 
 ## Updating the rules
 
