@@ -6,7 +6,7 @@ import './globals.css';
 // GamePix wants one name for the game everywhere, and no demos: its build is simply "Aevoria Space Station Farming".
 export const metadata: Metadata = {
   title: GAMEPIX ? 'Aevoria Space Station Farming' : 'Aevoria Space Station Farming Lite: grow food in orbit',
-  description: 'Grow fresh food for a space station crew: sow, water and harvest lettuce, radish, tomato and potato in a hydroponics bay in orbit.',
+  description: 'Grow fresh food for a space station crew: sow, water and harvest 29 crops, from lettuce and potatoes to wheat, lentils and soybeans, in a hydroponics bay in orbit.',
 };
 
 export const viewport: Viewport = {
